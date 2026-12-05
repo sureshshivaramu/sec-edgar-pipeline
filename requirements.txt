@@ -1,4 +1,8 @@
-pyspark==3.5.3
-delta-spark==3.2.1
+# Closest verified pins for Databricks runtime Spark 4.2.0.
+# Delta Lake's compatibility table has no 4.2 row, so delta-spark 4.2.0 is the nearest line.
+# See README, Runtime section.
+pyspark==4.2.1
+delta-spark==4.2.0
+
 pytest==8.3.4
 ruff==0.8.4
