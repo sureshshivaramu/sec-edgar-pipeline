@@ -1,0 +1,13 @@
+# Spark and Delta local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+_delta_log_tmp/
+
+# Raw and generated data (never commit large or regenerable files)
+data/
+*.parquet
+
+# Secrets
+.env
