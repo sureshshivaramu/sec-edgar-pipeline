@@ -1,6 +1,7 @@
 # pyspark and delta-spark must satisfy each other.
 # delta-spark 4.2.0 requires pyspark >=4.0.1 and <=4.1.1.
 # Databricks runtime is Spark 4.2.0. See README, Runtime section.
+
 pyspark==4.1.1
 delta-spark==4.2.0
 
