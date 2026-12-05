@@ -1,0 +1,7 @@
+- Source: endpoint URL, format, and update frequency.
+- Grain: what one row represents (for example, one filing per CIK per accession number).
+- Primary key: the column or columns that uniquely identify a row.
+- Load pattern: full snapshot or incremental, and what the incremental key is.
+- Headers and limits: required User-Agent format and the 10-requests-per-second limit.
+- Expected volume: rough row count per run.
+- Environment: the Spark version the Databricks job actually reports (run spark.version in a notebook cell and paste the result). Note the pyspark pin mismatch here.
