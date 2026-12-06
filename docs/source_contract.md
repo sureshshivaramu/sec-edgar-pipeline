@@ -1,7 +1,7 @@
 - Source: https://data.sec.gov/submissions/CIK0000320193.json
 - Grain: what one row represents (for example, one filing per CIK per accession number).
 - Primary key: the column or columns that uniquely identify a row.
-- Load pattern: full snapshot or incremental, and what the incremental key is.
+- Load pattern: Full snapshot fetch per CIK on each run, written with an idempotent MERGE on `cik` + `accessionNumber`. The watermark is `acceptanceDateTime`, used for run checks and logging. Re-fetching is fine at this scale (5 to 10 CIKs, one small JSON each), and MERGE is used instead of append so reruns never create duplicate filings.
 - Headers and limits: required User-Agent format and the 10-requests-per-second limit.
 - Expected volume: rough row count per run.
 - Environment: the Spark version the Databricks job actually reports (run spark.version in a notebook cell and paste the result). Note the pyspark pin mismatch here.
