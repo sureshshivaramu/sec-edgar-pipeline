@@ -1,14 +1,14 @@
-- Source: https://data.sec.gov/submissions/CIK0000320193.json
-- Grain: what one row represents (for example, one filing per CIK per accession number).
-- Primary key: the column or columns that uniquely identify a row.
-- Load pattern: Full snapshot fetch per CIK on each run, written with an idempotent MERGE on `cik` + `accessionNumber`. The watermark is `acceptanceDateTime`, used for run checks and logging. Re-fetching is fine at this scale (5 to 10 CIKs, one small JSON each), and MERGE is used instead of append so reruns never create duplicate filings.
-- Headers and limits: required User-Agent format and the 10-requests-per-second limit.
-- Expected volume: rough row count per run.
-- Environment: the Spark version the Databricks job actually reports (run spark.version in a notebook cell and paste the result). Note the pyspark pin mismatch here.
+- Source: https://data.sec.gov/submissions/CIK0000320193.json (updated by SEC when filings are accepted; check SEC's documentation for timing)
+- Grain: one row per filing, identified by cik and accessionNumber. Include all form types.
+- Primary key: cik + accessionNumber.
+- Load pattern: Full snapshot fetch per CIK on each run, written with an idempotent MERGE on cik + accessionNumber. The watermark is acceptanceDateTime, used for run checks and logging. MERGE is used instead of append so reruns never create duplicate filings. Delta keeps the version history.
+- Headers and limits: the User-Agent format Name email, and the SEC limit of 10 requests per second.
+- Expected volume: Apple has 1,001 rows in recent plus older pages not yet counted. Add: "Apple only, the test case. Phase 2 target is 5 to 10 CIKs."
+- Environment: Databricks Free Edition, Spark 4.2.0 (`spark.version`), Python 3.12.3. `requirements.txt` pins pyspark 4.1.1 and delta-spark 4.2.0, which doesn't match the runtime's Databricks Connect builds (pyspark 4.3.0.dev0, delta-spark 4.4.0). Resolve before Phase 4 tests.
 
 ## Storage
 - Catalog: `sec_edgar` (created and verified)
 - Schemas: `sec_edgar.bronze`, `sec_edgar.silver`, `sec_edgar.gold`
 - Bronze table: `sec_edgar.bronze.submissions_raw` (raw JSON as received, plus `cik`, `load_ts`, `source_url`)
-- Raw file location: not decided yet. `/tmp` is for exploration only.
-- Status: catalog and schemas exist. No pipeline tables built yet.
+- Raw file location: `/Volumes/sec_edgar/bronze/raw_files/cik=<10-digit CIK>/load_date=<YYYY-MM-DD>/submissions.json`
+- Status: catalog, schemas, and the Apple raw file (2026-12-06, 163,708 bytes) exist. Bronze table not built yet.
